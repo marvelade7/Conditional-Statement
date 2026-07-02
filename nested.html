@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" placeholder="What day is today" id="Day">
+    <input type="text" placeholder="What is the time" id="Time">
+    <input type="text" placeholder="Are the coaches available?" id="Coaches">
+    <input type="text" placeholder="Are the players available?" id="Players">
+    <input type="text" placeholder="Is the atadium opened" id="Stadium">
+    <button onclick="check()">Check</button>
+    <div id="result"></div>
+
+</body>
+<script>
+
+    // let coaches = true
+    // let players = true
+    // let stadium = 'opened'
+    // let day = 'Saturday'
+
+    function check() {
+        let day = Day.value;
+        let time = Time.value;
+        let coaches = Coaches.value;
+        let players = Players.value;
+        let stadium = Stadium.value;
+
+        if (day !== '' || time !== '' || coaches !== '' || players !== '' || stadium !== '') 
+            if (day == 'Saturday' || day == 'Wednesday')
+                if (time == '4pm')
+                    if (coaches == 'yes')
+                        if (players == 'yes')
+                            if (stadium == 'yes') {
+                                result.innerHTML = 'Start training';
+                            } else {
+                                result.innerHTML = 'Train else where';
+                            }
+                        else {
+                            result.innerHTML = 'Cancel traning';
+                        }
+                    else {
+                        result.innerHTML = 'Captain takes charge of the training';
+                    }
+                else {
+                    result.innerHTML = 'Wait till 4pm or next day';
+                }
+            else {
+                result.innerHTML = "There's no training today";
+            }
+        else{
+            result.innerHTML = 'Fill all the inputs'
+        }
+
+    }
+
+</script>
+
+</html>

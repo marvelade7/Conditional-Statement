@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        p {
+            /* color: green; */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Write a program that determines a student’s final result using exam and continuous assessment (CA).
+    Rules to follow:
+    Exam contributes 70%.
+    CA contributes 30%.
+    If exam score is below 40, the student fails automatically, even if total is high.
+    If exam score is 40 or above, calculate total and decide pass or fail. -->
+
+    <div>
+        <p>Exam contributes 70%. CA contributes 30%.</p>
+        <p>If exam score is below 40, the student fails automatically, even if total is high.</p>
+    </div>
+
+    <input type="number" placeholder="Enter your examination score (0 - 100)" id="exam">
+    <input type="number" placeholder="Enter your C.A. score (0 - 100)" id="test">
+    <button onclick="checkStatus()">Check Status</button>
+    <div id="errorMsg"></div>
+    <p id="examPoint"></p>
+    <p id="testPoint"></p>
+    <p id="totalPoint"></p>
+    <p id="remarks"></p>
+</body>
+<script>
+    function checkStatus() {
+        let examScore = Number((exam.value / 100) * 70)
+        let testScore = Number((test.value / 100) * 30)
+        let totalScore = examScore + testScore
+        if (exam.value !== '' || test.value !== '') {
+            if (examScore <= 70 && testScore <= 30) {
+                if (examScore >= 40) {
+                    if (totalScore >= 60 && totalScore <= 100) {
+                        errorMsg.innerHTML = ''
+                        examPoint.innerHTML = `Exam Point: ${examScore}`
+                        testPoint.innerHTML = `Test Point: ${testScore}`
+                        totalPoint.innerHTML = `Total Point: ${totalScore}`
+                        remarks.innerHTML = `You Passed`
+                    }
+                } else if (examScore < 40 && totalScore >= 60) {
+                    errorMsg.innerHTML = ''
+                    examPoint.innerHTML = `Exam Point: ${examScore.style.color}`
+                    // examPoint.style.color = 'red'
+                    testPoint.innerHTML = `Test Point: ${testScore}`
+                    totalPoint.innerHTML = `Total Point: ${totalScore}`
+                    remarks.innerHTML = `You Failed`
+                    remarks.style.color = `red`
+                } else {
+                    errorMsg.innerHTML = ''
+                    examPoint.innerHTML = `Exam Point: ${examScore}`
+                    examPoint.style.color = 'red'
+                    testPoint.innerHTML = `Test Point: ${testScore}`
+                    testPoint.style.color = `red`
+                    totalPoint.innerHTML = `Total Point: ${totalScore}`
+                    totalPoint.style.color = `red`
+                    remarks.innerHTML = `You Failed`
+                    remarks.style.color = `red`
+                }
+            } else {
+                errorMsg.innerHTML = 'Invalid scores'
+            }
+        } else {
+            // alert('feaedn')
+            errorMsg.innerHTML = 'Inputs cannot be empty'
+        }
+    }
+
+</script>
+
+</html>
